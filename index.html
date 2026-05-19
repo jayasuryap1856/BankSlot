@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BankSlot — Book Your Bank Visit</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <i class="ti ti-building-bank" aria-hidden="true"></i>
+        BankSlot
+      </div>
+      <div class="header-sub">Bengaluru · Skip the queue</div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Progress Bar -->
+    <div class="progress" id="progressBar">
+      <div class="step active" id="ps1"><div class="step-dot">1</div><span>Bank</span></div>
+      <div class="step-line"></div>
+      <div class="step" id="ps2"><div class="step-dot">2</div><span>Branch</span></div>
+      <div class="step-line"></div>
+      <div class="step" id="ps3"><div class="step-dot">3</div><span>Service</span></div>
+      <div class="step-line"></div>
+      <div class="step" id="ps4"><div class="step-dot">4</div><span>Slot</span></div>
+      <div class="step-line"></div>
+      <div class="step" id="ps5"><div class="step-dot">5</div><span>Done</span></div>
+    </div>
+
+    <!-- Screen 1: Bank Selection -->
+    <div class="screen active" id="s1">
+      <div class="section-title">Choose your bank</div>
+      <div class="section-sub">All major banks available across Bengaluru</div>
+      <input class="search-bar" placeholder="Search bank..." id="bankSearch" />
+      <div class="bank-grid" id="bankGrid"></div>
+    </div>
+
+    <!-- Screen 2: Branch Selection -->
+    <div class="screen" id="s2">
+      <div class="section-title" id="branchTitle">Select a branch</div>
+      <div class="section-sub">Bengaluru branches — sorted by distance</div>
+      <div class="branch-list" id="branchList"></div>
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="goTo(1)"><i class="ti ti-arrow-left"></i> Back</button>
+      </div>
+    </div>
+
+    <!-- Screen 3: Service -->
+    <div class="screen" id="s3">
+      <div class="section-title">What do you need?</div>
+      <div class="section-sub">Select the service for your visit</div>
+      <div class="service-grid" id="serviceGrid"></div>
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="goTo(2)"><i class="ti ti-arrow-left"></i> Back</button>
+      </div>
+    </div>
+
+    <!-- Screen 4: Slot Picker -->
+    <div class="screen" id="s4">
+      <div class="section-title">Pick a date & time</div>
+      <div class="section-sub">Next 7 working days · 30-min slots</div>
+      <div class="date-row" id="dateRow"></div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot available"></div> Available</div>
+        <div class="legend-item"><div class="legend-dot booked"></div> Booked</div>
+        <div class="legend-item"><div class="legend-dot selected-dot"></div> Selected</div>
+      </div>
+      <div class="slot-grid" id="slotGrid"></div>
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="goTo(3)"><i class="ti ti-arrow-left"></i> Back</button>
+        <button class="btn btn-primary" id="slotNext" onclick="goTo(5)" disabled>Continue <i class="ti ti-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- Screen 5: Details Form -->
+    <div class="screen" id="s5">
+      <div class="section-title">Your details</div>
+      <div class="section-sub">We'll send a confirmation to your email</div>
+      <div class="form-group">
+        <label class="form-label">Full name</label>
+        <input class="form-input" id="fname" placeholder="e.g. Jay Kumar" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone number</label>
+        <input class="form-input" id="fphone" placeholder="+91 98765 43210" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email address</label>
+        <input class="form-input" id="femail" placeholder="jay@email.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Note <span style="opacity:0.5;">(optional)</span></label>
+        <textarea class="form-textarea" id="fnote" rows="2" placeholder="Any specific requirement..."></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="goTo(4)"><i class="ti ti-arrow-left"></i> Back</button>
+        <button class="btn btn-primary" onclick="confirmBooking()">Book Appointment <i class="ti ti-check"></i></button>
+      </div>
+    </div>
+
+    <!-- Screen 6: Confirmation -->
+    <div class="screen" id="s6">
+      <div class="confirm-card">
+        <div class="confirm-header">
+          <div class="confirm-icon"><i class="ti ti-circle-check" aria-hidden="true"></i></div>
+          <div>
+            <div class="confirm-heading">Booking confirmed!</div>
+            <div class="confirm-subheading">See you at the branch</div>
+          </div>
+        </div>
+        <div id="confirmRows"></div>
+        <div class="booking-id" id="bookingId"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="resetApp()">Book another <i class="ti ti-refresh"></i></button>
+        <button class="btn btn-primary" onclick="window.print()">Download <i class="ti ti-download"></i></button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>BankSlot &copy; 2026 · Bengaluru · Built for faster banking</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
